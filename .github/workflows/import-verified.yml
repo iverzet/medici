@@ -1,0 +1,35 @@
+name: Import medici verificați
+on:
+  workflow_dispatch:
+    inputs:
+      confirm:
+        description: "Scrie PUBLICA-22 pentru lotul proctologie"
+        required: true
+        type: string
+permissions:
+  contents: read
+concurrency:
+  group: verified-provider-import
+  cancel-in-progress: false
+jobs:
+  import:
+    if: github.repository == 'iverzet/medici' && github.ref == 'refs/heads/main' && inputs.confirm == 'PUBLICA-22' && github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm ci --ignore-scripts --no-audit
+      - run: npm run db:generate
+      - run: node_modules/.bin/tsx prisma/import-verified.ts --check
+      - name: Import atomic numai pentru profiluri noi
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          ALLOW_PUBLIC_PROVIDER_IMPORT: "true"
+        run: |
+          if [ -z "$DATABASE_URL" ]; then echo "::error::Lipsește secretul DATABASE_URL"; exit 1; fi
+          node_modules/.bin/tsx prisma/import-verified.ts
