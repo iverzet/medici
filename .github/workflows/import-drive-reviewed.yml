@@ -1,0 +1,52 @@
+name: Import reviewed Drive batch 2026-12-28
+on:
+  workflow_dispatch:
+    inputs:
+      action:
+        type: choice
+        options: [import, rollback]
+        required: true
+      confirm:
+        description: Exact batch ID from the PR
+        required: true
+        type: string
+      sha256:
+        description: SHA256 of the approved JSON from the PR
+        required: true
+        type: string
+permissions:
+  contents: read
+concurrency:
+  group: reviewed-drive-provider-import
+  cancel-in-progress: false
+jobs:
+  apply:
+    if: github.ref == 'refs/heads/main' && github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci --ignore-scripts --no-audit
+      - run: npm run db:generate
+      - run: node --import tsx --test tests/drive-reviewed.test.ts
+      - run: node --import tsx prisma/import-drive-reviewed.ts --check
+      - name: Apply approved batch once or unpublish its profiles
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          ALLOW_PUBLIC_PROVIDER_IMPORT: 'true'
+          CONFIRM_BATCH: ${{ inputs.confirm }}
+          CONFIRM_SHA256: ${{ inputs.sha256 }}
+          IMPORT_ACTION: ${{ inputs.action }}
+        run: |
+          if [ -z "$DATABASE_URL" ]; then echo '::error::Missing DATABASE_URL'; exit 1; fi
+          case "$IMPORT_ACTION" in
+            import) node --import tsx prisma/import-drive-reviewed.ts ;;
+            rollback) node --import tsx prisma/import-drive-reviewed.ts --rollback ;;
+            *) exit 1 ;;
+          esac

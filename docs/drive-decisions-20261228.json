@@ -1,0 +1,722 @@
+[
+  {
+    "key": "dr-alin-alexandru-kraft-bucuresti",
+    "name": "Dr. Alin-Alexandru Kraft",
+    "lot": "proctologi-2026-12-23",
+    "result": "PREGĂTIT_PR"
+  },
+  {
+    "key": "dr-gabriel-mitulescu-bucuresti",
+    "name": "Dr. Gabriel Mitulescu",
+    "lot": "proctologi-2026-12-23",
+    "result": "ADRESĂ_INCOMPLETĂ"
+  },
+  {
+    "key": "dr-victor-tomulescu-bucuresti",
+    "name": "Dr. Victor Tomulescu",
+    "lot": "proctologi-2026-12-23",
+    "result": "DOVADĂ_NOMINALĂ_SAU_ADRESĂ_DE_RECONFIRMAT"
+  },
+  {
+    "key": "prof-dr-catalin-copaescu-bucuresti",
+    "name": "Prof. Dr. Catalin Copaescu",
+    "lot": "proctologi-2026-12-23",
+    "result": "DOVADĂ_NOMINALĂ_SAU_ADRESĂ_DE_RECONFIRMAT"
+  },
+  {
+    "key": "dr-victor-stefanescu-bucuresti",
+    "name": "Dr. Victor Ștefănescu",
+    "lot": "proctologi-2026-12-23",
+    "result": "DOVADĂ_NOMINALĂ_SAU_ADRESĂ_DE_RECONFIRMAT"
+  },
+  {
+    "key": "dr-melania-ioana-craciun-cluj-napoca",
+    "name": "Dr. Melania-Ioana Crăciun",
+    "lot": "proctologi-2026-12-23",
+    "result": "DOVADĂ_NOMINALĂ_SAU_ADRESĂ_DE_RECONFIRMAT"
+  },
+  {
+    "key": "dr-danila-dana-ioana-cluj-napoca",
+    "name": "Dr. Dănilă Dana Ioana",
+    "lot": "proctologi-2026-12-23",
+    "result": "DOVADĂ_NOMINALĂ_SAU_ADRESĂ_DE_RECONFIRMAT"
+  },
+  {
+    "key": "dr-rusz-fogarasi-tamas-cluj-napoca",
+    "name": "Dr. Rüsz Fogarasi Tamás",
+    "lot": "proctologi-2026-12-23",
+    "result": "DOVADĂ_NOMINALĂ_SAU_ADRESĂ_DE_RECONFIRMAT"
+  },
+  {
+    "key": "dr-nicoleta-rebrisorean-cluj-napoca",
+    "name": "Dr. Nicoleta Rebrișorean",
+    "lot": "proctologi-2026-12-23",
+    "result": "DEJA_EXISTĂ"
+  },
+  {
+    "key": "dr-vitalii-mironescu-cluj-napoca",
+    "name": "Dr. Vitalii Mironescu",
+    "lot": "proctologi-2026-12-23",
+    "result": "DOVADĂ_NOMINALĂ_SAU_ADRESĂ_DE_RECONFIRMAT"
+  },
+  {
+    "key": "conf-dr-zaharie-florin-cluj-napoca",
+    "name": "Conf. Dr. Zaharie Florin",
+    "lot": "proctologi-2026-12-23",
+    "result": "PREGĂTIT_PR"
+  },
+  {
+    "key": "dr-radu-drasovean-suceagu",
+    "name": "Dr. Radu Drașovean",
+    "lot": "proctologi-2026-12-23",
+    "result": "LOCALITATE_ABSENTĂ_DIN_CATALOG"
+  },
+  {
+    "key": "dr-andrei-cristian-ghioldis-constanta",
+    "name": "Dr. Andrei-Cristian Ghioldis",
+    "lot": "proctologi-2026-12-23",
+    "result": "CANDIDAT_SAU_CÂMP_OBLIGATORIU_LIPSĂ"
+  },
+  {
+    "key": "dr-nicoleta-leopa-constanta",
+    "name": "Dr. Nicoleta Leopa",
+    "lot": "proctologi-2026-12-23",
+    "result": "CANDIDAT_SAU_CÂMP_OBLIGATORIU_LIPSĂ"
+  },
+  {
+    "key": "dr-andrei-cristian-ionescu-ovidiu",
+    "name": "Dr. Andrei Cristian Ionescu",
+    "lot": "proctologi-2026-12-23",
+    "result": "DOVADĂ_NOMINALĂ_SAU_ADRESĂ_DE_RECONFIRMAT"
+  },
+  {
+    "key": "dr-alina-ioana-vinca-ovidiu",
+    "name": "Dr. Alina Ioana Vîncă",
+    "lot": "proctologi-2026-12-23",
+    "result": "DOVADĂ_NOMINALĂ_SAU_ADRESĂ_DE_RECONFIRMAT"
+  },
+  {
+    "key": "dr-mirea-cecil-sorin-craiova",
+    "name": "Dr. Mirea Cecil-Sorin",
+    "lot": "proctologi-2026-12-23",
+    "result": "PREGĂTIT_PR"
+  },
+  {
+    "key": "dr-anamaria-enachescu-iasi",
+    "name": "Dr. Anamaria Enăchescu",
+    "lot": "proctologi-2026-12-23",
+    "result": "CANDIDAT_SAU_CÂMP_OBLIGATORIU_LIPSĂ"
+  },
+  {
+    "key": "dr-popa-eduard-mihai-piatra-neamt",
+    "name": "Dr. Popa Eduard Mihai",
+    "lot": "proctologi-2026-12-23",
+    "result": "CANDIDAT_SAU_CÂMP_OBLIGATORIU_LIPSĂ"
+  },
+  {
+    "key": "conf-univ-dr-florin-turcu-bucuresti",
+    "name": "Conf. Univ. Dr. Florin Turcu",
+    "lot": "proctologi-2026-12-23",
+    "result": "CANDIDAT_SAU_CÂMP_OBLIGATORIU_LIPSĂ"
+  },
+  {
+    "key": "prof-univ-dr-ciprian-duta-timisoara",
+    "name": "Prof. Univ. Dr. Ciprian Duță",
+    "lot": "proctologi-2026-12-24",
+    "result": "SURSĂ_INACCESIBILĂ"
+  },
+  {
+    "key": "dr-emilian-lucian-bistrian-timisoara",
+    "name": "Dr. Emilian Lucian Bistrian",
+    "lot": "proctologi-2026-12-24",
+    "result": "SURSĂ_INACCESIBILĂ"
+  },
+  {
+    "key": "dr-mihaela-cotrau-timisoara",
+    "name": "Dr. Mihaela Cotrău",
+    "lot": "proctologi-2026-12-24",
+    "result": "SURSĂ_INACCESIBILĂ"
+  },
+  {
+    "key": "dr-alexandru-cucui-cozma-timisoara",
+    "name": "Dr. Alexandru Cucui-Cozma",
+    "lot": "proctologi-2026-12-24",
+    "result": "SURSĂ_INACCESIBILĂ"
+  },
+  {
+    "key": "dr-ioan-dragomir-timisoara",
+    "name": "Dr. Ioan Dragomir",
+    "lot": "proctologi-2026-12-24",
+    "result": "SURSĂ_INACCESIBILĂ"
+  },
+  {
+    "key": "dr-ovidiu-ghirlea-timisoara",
+    "name": "Dr. Ovidiu Ghirlea",
+    "lot": "proctologi-2026-12-24",
+    "result": "SURSĂ_INACCESIBILĂ"
+  },
+  {
+    "key": "dr-voicu-tautu-oradea",
+    "name": "Dr. Voicu Tăuțu",
+    "lot": "proctologi-2026-12-24",
+    "result": "SURSĂ_INACCESIBILĂ"
+  },
+  {
+    "key": "dr-horia-dan-ciurtin-oradea",
+    "name": "Dr. Horia Dan Ciurtin",
+    "lot": "proctologi-2026-12-24",
+    "result": "SURSĂ_INACCESIBILĂ"
+  },
+  {
+    "key": "dr-rafik-nimanai-constanta",
+    "name": "Dr. Rafik Nimanai",
+    "lot": "proctologi-2026-12-24",
+    "result": "SURSĂ_INACCESIBILĂ"
+  },
+  {
+    "key": "dr-cristina-cristache-constanta",
+    "name": "Dr. Cristina Cristache",
+    "lot": "proctologi-2026-12-24",
+    "result": "SURSĂ_INACCESIBILĂ"
+  },
+  {
+    "key": "dr-razvan-sora-constanta",
+    "name": "Dr. Răzvan Sora",
+    "lot": "proctologi-2026-12-24",
+    "result": "SURSĂ_INACCESIBILĂ"
+  },
+  {
+    "key": "dr-florin-ciobanu-constanta",
+    "name": "Dr. Florin Ciobanu",
+    "lot": "proctologi-2026-12-24",
+    "result": "SURSĂ_INACCESIBILĂ"
+  },
+  {
+    "key": "prof-univ-dr-delia-hinganu-botosani",
+    "name": "Prof. Univ. Dr. Delia Hinganu",
+    "lot": "proctologi-2026-12-24",
+    "result": "SURSĂ_INACCESIBILĂ"
+  },
+  {
+    "key": "dr-claudiu-daniel-avram-sibiu",
+    "name": "Dr. Claudiu Daniel Avram",
+    "lot": "proctologi-2026-12-24",
+    "result": "SURSĂ_INACCESIBILĂ"
+  },
+  {
+    "key": "dr-dimitrie-busu-constanta",
+    "name": "Dr. Dimitrie Busu",
+    "lot": "proctologi-2026-12-24",
+    "result": "SURSĂ_INACCESIBILĂ"
+  },
+  {
+    "key": "prof-univ-dr-valeriu-surlin-craiova",
+    "name": "Prof. Univ. Dr. Valeriu Surlin",
+    "lot": "proctologi-2026-12-24",
+    "result": "SURSĂ_INACCESIBILĂ"
+  },
+  {
+    "key": "dr-sorin-scurtu-craiova",
+    "name": "Dr. Sorin Scurtu",
+    "lot": "proctologi-2026-12-24",
+    "result": "SURSĂ_INACCESIBILĂ"
+  },
+  {
+    "key": "dr-valentin-cirstea-craiova",
+    "name": "Dr. Valentin Cîrstea",
+    "lot": "proctologi-2026-12-24",
+    "result": "SURSĂ_INACCESIBILĂ"
+  },
+  {
+    "key": "dr-radu-popescu-ramnicu-valcea",
+    "name": "Dr. Radu Popescu",
+    "lot": "proctologi-2026-12-24",
+    "result": "SURSĂ_INACCESIBILĂ"
+  },
+  {
+    "key": "dr-cristina-sfeclan-ramnicu-valcea",
+    "name": "Dr. Cristina Sfeclan",
+    "lot": "proctologi-2026-12-24",
+    "result": "SURSĂ_INACCESIBILĂ"
+  },
+  {
+    "key": "dr-mihaela-luminita-mihaescu-bucuresti",
+    "name": "Dr. Mihaela Luminița Mihăescu",
+    "lot": "proctologi-2026-12-25",
+    "result": "SURSĂ_INACCESIBILĂ"
+  },
+  {
+    "key": "dr-sorin-popa-bucuresti",
+    "name": "Dr. Sorin Popa",
+    "lot": "proctologi-2026-12-25",
+    "result": "SURSĂ_INACCESIBILĂ"
+  },
+  {
+    "key": "dr-adrian-mocanu-bucuresti",
+    "name": "Dr. Adrian Mocanu",
+    "lot": "proctologi-2026-12-25",
+    "result": "SURSĂ_INACCESIBILĂ"
+  },
+  {
+    "key": "dr-carla-florentina-motoc-brasov",
+    "name": "Dr. Carla Florentina Moțoc",
+    "lot": "proctologi-2026-12-25",
+    "result": "SURSĂ_INACCESIBILĂ"
+  },
+  {
+    "key": "dr-stefan-lucian-macsim-brasov",
+    "name": "Dr. Ștefan Lucian Macsim",
+    "lot": "proctologi-2026-12-25",
+    "result": "SURSĂ_INACCESIBILĂ"
+  },
+  {
+    "key": "dr-daniel-gheorghe-popa-targu-mures",
+    "name": "Dr. Daniel Gheorghe Popa",
+    "lot": "proctologi-2026-12-25",
+    "result": "SURSĂ_INACCESIBILĂ"
+  },
+  {
+    "key": "dr-adrian-tudor-targu-mures",
+    "name": "Dr. Adrian Tudor",
+    "lot": "proctologi-2026-12-25",
+    "result": "SURSĂ_INACCESIBILĂ"
+  },
+  {
+    "key": "dr-sorin-sorlea-targu-mures",
+    "name": "Dr. Sorin Sorlea",
+    "lot": "proctologi-2026-12-25",
+    "result": "SURSĂ_INACCESIBILĂ"
+  },
+  {
+    "key": "dr-ioana-stefania-colcer-targu-mures",
+    "name": "Dr. Ioana Ștefania Colcer",
+    "lot": "proctologi-2026-12-25",
+    "result": "SURSĂ_INACCESIBILĂ"
+  },
+  {
+    "key": "dr-ion-icma-timisoara",
+    "name": "Dr. Ion Icma",
+    "lot": "proctologi-2026-12-25",
+    "result": "SURSĂ_INACCESIBILĂ"
+  },
+  {
+    "key": "dr-ciprian-marconescu-timisoara",
+    "name": "Dr. Ciprian Marconescu",
+    "lot": "proctologi-2026-12-25",
+    "result": "SURSĂ_INACCESIBILĂ"
+  },
+  {
+    "key": "dr-abdullah-salim-timisoara",
+    "name": "Dr. Abdullah Salim",
+    "lot": "proctologi-2026-12-25",
+    "result": "SURSĂ_INACCESIBILĂ"
+  },
+  {
+    "key": "dr-iulian-stef-timisoara",
+    "name": "Dr. Iulian Ștef",
+    "lot": "proctologi-2026-12-25",
+    "result": "SURSĂ_INACCESIBILĂ"
+  },
+  {
+    "key": "dr-ana-maria-iliescu-bucuresti",
+    "name": "Dr. Ana Maria Iliescu",
+    "lot": "proctologi-2026-12-25",
+    "result": "SURSĂ_INACCESIBILĂ"
+  },
+  {
+    "key": "dr-alexandru-micu-bucuresti",
+    "name": "Dr. Alexandru Micu",
+    "lot": "proctologi-2026-12-25",
+    "result": "SURSĂ_INACCESIBILĂ"
+  },
+  {
+    "key": "dr-catalin-balta-bucuresti",
+    "name": "Dr. Cătălin Baltă",
+    "lot": "proctologi-2026-12-25",
+    "result": "DOVADĂ_NOMINALĂ_SAU_ADRESĂ_DE_RECONFIRMAT"
+  },
+  {
+    "key": "conf-dr-florin-andrei-grama-bucuresti",
+    "name": "Conf. Dr. Florin Andrei Grama",
+    "lot": "proctologi-2026-12-25",
+    "result": "DOVADĂ_NOMINALĂ_SAU_ADRESĂ_DE_RECONFIRMAT"
+  },
+  {
+    "key": "conf-dr-vasile-virgil-bintintan-cluj-napoca",
+    "name": "Conf. Dr. Vasile Virgil Bințințan",
+    "lot": "proctologi-2026-12-25",
+    "result": "DOVADĂ_NOMINALĂ_SAU_ADRESĂ_DE_RECONFIRMAT"
+  },
+  {
+    "key": "dr-sorin-andrei-bucuresti",
+    "name": "Dr. Sorin Andrei",
+    "lot": "proctologi-2026-12-25",
+    "result": "CANDIDAT_SAU_CÂMP_OBLIGATORIU_LIPSĂ"
+  },
+  {
+    "key": "dr-carmen-ionica-ploiesti",
+    "name": "Dr. Carmen Ionică",
+    "lot": "proctologi-2026-12-25",
+    "result": "CANDIDAT_SAU_CÂMP_OBLIGATORIU_LIPSĂ"
+  },
+  {
+    "key": "dr-toma-emanuel-barlad",
+    "name": "Dr. Toma Emanuel",
+    "lot": "proctologi-2026-12-26",
+    "result": "PREGĂTIT_PR"
+  },
+  {
+    "key": "prof-dr-adrian-bartos-cluj-napoca",
+    "name": "Prof. Dr. Adrian Bartoș",
+    "lot": "proctologi-2026-12-26",
+    "result": "SURSĂ_INACCESIBILĂ"
+  },
+  {
+    "key": "dr-octavian-popescu-bucuresti",
+    "name": "Dr. Octavian Popescu",
+    "lot": "proctologi-2026-12-26",
+    "result": "ADRESĂ_INCOMPLETĂ"
+  },
+  {
+    "key": "conf-dr-valentin-calu-bucuresti",
+    "name": "Conf. Dr. Valentin Calu",
+    "lot": "proctologi-2026-12-26",
+    "result": "CANDIDAT_SAU_CÂMP_OBLIGATORIU_LIPSĂ"
+  },
+  {
+    "key": "dr-elena-dina-constanta",
+    "name": "Dr. Elena Dina",
+    "lot": "proctologi-2026-12-26",
+    "result": "CANDIDAT_SAU_CÂMP_OBLIGATORIU_LIPSĂ"
+  },
+  {
+    "key": "dr-anamaria-uzea-trandafir-constanta",
+    "name": "Dr. Anamaria Uzea-Trandafir",
+    "lot": "proctologi-2026-12-26",
+    "result": "CANDIDAT_SAU_CÂMP_OBLIGATORIU_LIPSĂ"
+  },
+  {
+    "key": "dr-cristian-vijiiac-ploiesti",
+    "name": "Dr. Cristian Vîjîiac",
+    "lot": "proctologi-2026-12-26",
+    "result": "CANDIDAT_SAU_CÂMP_OBLIGATORIU_LIPSĂ"
+  },
+  {
+    "key": "dr-ionut-hutopila-bucuresti",
+    "name": "Dr. Ionuț Huțopilă",
+    "lot": "proctologi-2026-12-26",
+    "result": "CANDIDAT_SAU_CÂMP_OBLIGATORIU_LIPSĂ"
+  },
+  {
+    "key": "dr-claudiu-octavian-ungureanu-bucuresti",
+    "name": "Dr. Claudiu-Octavian Ungureanu",
+    "lot": "proctologi-2026-12-26",
+    "result": "CANDIDAT_SAU_CÂMP_OBLIGATORIU_LIPSĂ"
+  },
+  {
+    "key": "dr-ioan-zaharia-bacau",
+    "name": "Dr. Ioan Zaharia",
+    "lot": "proctologi-2026-12-26",
+    "result": "CANDIDAT_SAU_CÂMP_OBLIGATORIU_LIPSĂ"
+  },
+  {
+    "key": "dr-dan-liviu-vasile-iasi",
+    "name": "Dr. Dan Liviu Vasile",
+    "lot": "proctologi-2026-12-26",
+    "result": "CANDIDAT_SAU_CÂMP_OBLIGATORIU_LIPSĂ"
+  },
+  {
+    "key": "dr-dragos-viorel-scripcariu-iasi",
+    "name": "Dr. Dragoș-Viorel Scripcariu",
+    "lot": "proctologi-2026-12-26",
+    "result": "CANDIDAT_SAU_CÂMP_OBLIGATORIU_LIPSĂ"
+  },
+  {
+    "key": "dr-corneliu-morosanu-iasi",
+    "name": "Dr. Corneliu Moroșanu",
+    "lot": "proctologi-2026-12-26",
+    "result": "CANDIDAT_SAU_CÂMP_OBLIGATORIU_LIPSĂ"
+  },
+  {
+    "key": "dr-smaranda-ioana-lupusoru-iasi",
+    "name": "Dr. Smaranda Ioana Lupușoru",
+    "lot": "proctologi-2026-12-26",
+    "result": "CANDIDAT_SAU_CÂMP_OBLIGATORIU_LIPSĂ"
+  },
+  {
+    "key": "dr-cristian-ene-roata-iasi",
+    "name": "Dr. Cristian Ene Roată",
+    "lot": "proctologi-2026-12-26",
+    "result": "CANDIDAT_SAU_CÂMP_OBLIGATORIU_LIPSĂ"
+  },
+  {
+    "key": "dr-elena-vasiliu-necunoscuta",
+    "name": "Dr. Elena Vasiliu",
+    "lot": "proctologi-2026-12-26",
+    "result": "CANDIDAT_SAU_CÂMP_OBLIGATORIU_LIPSĂ"
+  },
+  {
+    "key": "dr-bogdan-tunas-baia-mare",
+    "name": "Dr. Bogdan Tunas",
+    "lot": "proctologi-2026-12-26",
+    "result": "CANDIDAT_SAU_CÂMP_OBLIGATORIU_LIPSĂ"
+  },
+  {
+    "key": "prof-univ-dr-adrian-maghiar-oradea",
+    "name": "Prof. Univ. Dr. Adrian Maghiar",
+    "lot": "proctologi-2026-12-26",
+    "result": "CANDIDAT_SAU_CÂMP_OBLIGATORIU_LIPSĂ"
+  },
+  {
+    "key": "as-univ-dr-iulian-claudiu-badulescu-bistrita",
+    "name": "As. Univ. Dr. Iulian Claudiu Bădulescu",
+    "lot": "proctologi-2026-12-26",
+    "result": "CANDIDAT_SAU_CÂMP_OBLIGATORIU_LIPSĂ"
+  },
+  {
+    "key": "dr-cristian-blajut-necunoscuta",
+    "name": "Dr. Cristian Blăjuț",
+    "lot": "proctologi-2026-12-26",
+    "result": "CANDIDAT_SAU_CÂMP_OBLIGATORIU_LIPSĂ"
+  },
+  {
+    "key": "dr-maria-mihaela-berar-alba-iulia",
+    "name": "Dr. Maria Mihaela Berar",
+    "lot": "proctologi-2026-12-27",
+    "result": "PREGĂTIT_PR"
+  },
+  {
+    "key": "dr-flavius-chis-alba-iulia",
+    "name": "Dr. Flavius Chiș",
+    "lot": "proctologi-2026-12-27",
+    "result": "PREGĂTIT_PR"
+  },
+  {
+    "key": "dr-constantin-bumbu-alba-iulia",
+    "name": "Dr. Constantin Bumbu",
+    "lot": "proctologi-2026-12-27",
+    "result": "CANDIDAT_SAU_CÂMP_OBLIGATORIU_LIPSĂ"
+  },
+  {
+    "key": "dr-sebastian-marcel-ratiu-alba-iulia",
+    "name": "Dr. Sebastian Marcel Rațiu",
+    "lot": "proctologi-2026-12-27",
+    "result": "CANDIDAT_SAU_CÂMP_OBLIGATORIU_LIPSĂ"
+  },
+  {
+    "key": "dr-gabriel-serac-ovidiu",
+    "name": "Dr. Gabriel Serac",
+    "lot": "proctologi-2026-12-27",
+    "result": "CANDIDAT_SAU_CÂMP_OBLIGATORIU_LIPSĂ"
+  },
+  {
+    "key": "dr-bogdan-martian-bucuresti",
+    "name": "Dr. Bogdan Marțian",
+    "lot": "proctologi-2026-12-27",
+    "result": "CANDIDAT_SAU_CÂMP_OBLIGATORIU_LIPSĂ"
+  },
+  {
+    "key": "dr-teodor-buliga-bucuresti",
+    "name": "Dr. Teodor Buliga",
+    "lot": "proctologi-2026-12-27",
+    "result": "CANDIDAT_SAU_CÂMP_OBLIGATORIU_LIPSĂ"
+  },
+  {
+    "key": "dr-dragos-chichirau-iasi",
+    "name": "Dr. Dragoș Chichirău",
+    "lot": "proctologi-2026-12-27",
+    "result": "CANDIDAT_SAU_CÂMP_OBLIGATORIU_LIPSĂ"
+  },
+  {
+    "key": "dr-razvan-alexandru-ciocan-cluj-napoca",
+    "name": "Dr. Răzvan Alexandru Ciocan",
+    "lot": "proctologi-2026-12-27",
+    "result": "CANDIDAT_SAU_CÂMP_OBLIGATORIU_LIPSĂ"
+  },
+  {
+    "key": "dr-dumitru-sandu-ramboiu-craiova",
+    "name": "Dr. Dumitru Sandu Ramboiu",
+    "lot": "proctologi-2026-12-27",
+    "result": "CANDIDAT_SAU_CÂMP_OBLIGATORIU_LIPSĂ"
+  },
+  {
+    "key": "dr-andrei-ionut-costin-craiova",
+    "name": "Dr. Andrei-Ionuț Costin",
+    "lot": "proctologi-2026-12-27",
+    "result": "CANDIDAT_SAU_CÂMP_OBLIGATORIU_LIPSĂ"
+  },
+  {
+    "key": "dr-cristian-mesina-craiova",
+    "name": "Dr. Cristian Meșina",
+    "lot": "proctologi-2026-12-27",
+    "result": "CANDIDAT_SAU_CÂMP_OBLIGATORIU_LIPSĂ"
+  },
+  {
+    "key": "dr-ciprian-tanasescu-sibiu",
+    "name": "Dr. Ciprian Tănăsescu",
+    "lot": "proctologi-2026-12-27",
+    "result": "CANDIDAT_SAU_CÂMP_OBLIGATORIU_LIPSĂ"
+  },
+  {
+    "key": "sef-lucrari-dr-dan-alin-brebu-timisoara",
+    "name": "Șef Lucrări Dr. Dan Alin Brebu",
+    "lot": "proctologi-2026-12-27",
+    "result": "CANDIDAT_SAU_CÂMP_OBLIGATORIU_LIPSĂ"
+  },
+  {
+    "key": "prof-dr-eugen-dumitru-constanta",
+    "name": "Prof. Dr. Eugen Dumitru",
+    "lot": "proctologi-2026-12-27",
+    "result": "CANDIDAT_SAU_CÂMP_OBLIGATORIU_LIPSĂ"
+  },
+  {
+    "key": "dr-bogdan-popa-galati",
+    "name": "Dr. Bogdan Popa",
+    "lot": "proctologi-2026-12-27",
+    "result": "CANDIDAT_SAU_CÂMP_OBLIGATORIU_LIPSĂ"
+  },
+  {
+    "key": "dr-mihai-ionescu-focsani",
+    "name": "Dr. Mihai Ionescu",
+    "lot": "proctologi-2026-12-27",
+    "result": "CANDIDAT_SAU_CÂMP_OBLIGATORIU_LIPSĂ"
+  },
+  {
+    "key": "lt-dr-ghiocel-raileanu-focsani",
+    "name": "Lt. Dr. Ghiocel Răileanu",
+    "lot": "proctologi-2026-12-27",
+    "result": "CANDIDAT_SAU_CÂMP_OBLIGATORIU_LIPSĂ"
+  },
+  {
+    "key": "dr-raul-mihailov-galati",
+    "name": "Dr. Raul Mihailov",
+    "lot": "proctologi-2026-12-27",
+    "result": "CANDIDAT_SAU_CÂMP_OBLIGATORIU_LIPSĂ"
+  },
+  {
+    "key": "dr-dorel-firescu-galati",
+    "name": "Dr. Dorel Firescu",
+    "lot": "proctologi-2026-12-27",
+    "result": "CANDIDAT_SAU_CÂMP_OBLIGATORIU_LIPSĂ"
+  },
+  {
+    "key": "dr-danut-dejeu-oradea",
+    "name": "Dr. Dănuț Dejeu",
+    "lot": "proctologi-2026-12-28",
+    "result": "CANDIDAT_SAU_CÂMP_OBLIGATORIU_LIPSĂ"
+  },
+  {
+    "key": "prof-dr-cristian-gheorghe-bucuresti",
+    "name": "Prof. Dr. Cristian Gheorghe",
+    "lot": "proctologi-2026-12-28",
+    "result": "CANDIDAT_SAU_CÂMP_OBLIGATORIU_LIPSĂ"
+  },
+  {
+    "key": "dr-stefan-tudor-bucuresti",
+    "name": "Dr. Ștefan Tudor",
+    "lot": "proctologi-2026-12-28",
+    "result": "CANDIDAT_SAU_CÂMP_OBLIGATORIU_LIPSĂ"
+  },
+  {
+    "key": "prof-dr-mihai-ciocirlan-bucuresti",
+    "name": "Prof. Dr. Mihai Ciocîrlan",
+    "lot": "proctologi-2026-12-28",
+    "result": "CANDIDAT_SAU_CÂMP_OBLIGATORIU_LIPSĂ"
+  },
+  {
+    "key": "prof-dr-andrada-seicean-cluj-napoca",
+    "name": "Prof. Dr. Andrada Seicean",
+    "lot": "proctologi-2026-12-28",
+    "result": "CANDIDAT_SAU_CÂMP_OBLIGATORIU_LIPSĂ"
+  },
+  {
+    "key": "conf-dr-ionut-negoi-bucuresti",
+    "name": "Conf. Dr. Ionuț Negoi",
+    "lot": "proctologi-2026-12-28",
+    "result": "CANDIDAT_SAU_CÂMP_OBLIGATORIU_LIPSĂ"
+  },
+  {
+    "key": "prof-dr-radu-bogdan-mateescu-bucuresti",
+    "name": "Prof. Dr. Radu Bogdan Mateescu",
+    "lot": "proctologi-2026-12-28",
+    "result": "CANDIDAT_SAU_CÂMP_OBLIGATORIU_LIPSĂ"
+  },
+  {
+    "key": "dr-gabriel-emil-petre-cluj-napoca",
+    "name": "Dr. Gabriel Emil Petre",
+    "lot": "proctologi-2026-12-28",
+    "result": "CANDIDAT_SAU_CÂMP_OBLIGATORIU_LIPSĂ"
+  },
+  {
+    "key": "dr-gabriel-verdes-timisoara",
+    "name": "Dr. Gabriel Verdeș",
+    "lot": "proctologi-2026-12-28",
+    "result": "PREGĂTIT_PR"
+  },
+  {
+    "key": "dr-daniel-iulian-voiculescu-bucuresti",
+    "name": "Dr. Daniel-Iulian Voiculescu",
+    "lot": "proctologi-2026-12-28",
+    "result": "CANDIDAT_SAU_CÂMP_OBLIGATORIU_LIPSĂ"
+  },
+  {
+    "key": "dr-corneliu-horatiu-tabarcea-bacau",
+    "name": "Dr. Corneliu Horațiu Tabarcea",
+    "lot": "proctologi-2026-12-28",
+    "result": "CANDIDAT_SAU_CÂMP_OBLIGATORIU_LIPSĂ"
+  },
+  {
+    "key": "dr-daniela-andriescu-bacau",
+    "name": "Dr. Daniela Andriescu",
+    "lot": "proctologi-2026-12-28",
+    "result": "CANDIDAT_SAU_CÂMP_OBLIGATORIU_LIPSĂ"
+  },
+  {
+    "key": "dr-paul-sescu-bacau",
+    "name": "Dr. Paul Sescu",
+    "lot": "proctologi-2026-12-28",
+    "result": "CANDIDAT_SAU_CÂMP_OBLIGATORIU_LIPSĂ"
+  },
+  {
+    "key": "dr-alexandru-cristian-margaritescu-craiova",
+    "name": "Dr. Alexandru-Cristian Mărgăritescu",
+    "lot": "proctologi-2026-12-28",
+    "result": "CANDIDAT_SAU_CÂMP_OBLIGATORIU_LIPSĂ"
+  },
+  {
+    "key": "dr-dragos-margaritescu-craiova",
+    "name": "Dr. Dragoș Mărgăritescu",
+    "lot": "proctologi-2026-12-28",
+    "result": "CANDIDAT_SAU_CÂMP_OBLIGATORIU_LIPSĂ"
+  },
+  {
+    "key": "dr-stefan-patrascu-craiova",
+    "name": "Dr. Ștefan Pătrașcu",
+    "lot": "proctologi-2026-12-28",
+    "result": "CANDIDAT_SAU_CÂMP_OBLIGATORIU_LIPSĂ"
+  },
+  {
+    "key": "dr-alexandru-curca-cercel-craiova",
+    "name": "Dr. Alexandru Curcă Cercel",
+    "lot": "proctologi-2026-12-28",
+    "result": "CANDIDAT_SAU_CÂMP_OBLIGATORIU_LIPSĂ"
+  },
+  {
+    "key": "dr-cristian-toma-deva",
+    "name": "Dr. Cristian Toma",
+    "lot": "proctologi-2026-12-28",
+    "result": "CANDIDAT_SAU_CÂMP_OBLIGATORIU_LIPSĂ"
+  },
+  {
+    "key": "dr-raluca-croitoru-craiova",
+    "name": "Dr. Raluca Croitoru",
+    "lot": "proctologi-2026-12-28",
+    "result": "CANDIDAT_SAU_CÂMP_OBLIGATORIU_LIPSĂ"
+  },
+  {
+    "key": "dr-mihaela-pintilie-bucuresti",
+    "name": "Dr. Mihaela Pintilie",
+    "lot": "proctologi-2026-12-28",
+    "result": "CANDIDAT_SAU_CÂMP_OBLIGATORIU_LIPSĂ"
+  }
+]

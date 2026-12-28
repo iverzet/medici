@@ -1,0 +1,165 @@
+{
+  "id": "drive-20261228-proctologie",
+  "repository": "iverzet/medici",
+  "specialty": "proctologie",
+  "expectedBefore": 97,
+  "entries": [
+    {
+      "name": "Dr. Alin-Alexandru Kraft",
+      "slug": "dr-alin-alexandru-kraft-bucuresti",
+      "kind": "DOCTOR",
+      "description": "Chirurgie generală, competență proctologie",
+      "status": "VERIFICAT",
+      "sourceUrl": "https://www.sanador.ro/dr-alin-alexandru-kraft",
+      "collectedAt": "2026-12-23",
+      "specialtyEvidence": "Profil nominal oficial SANADOR: competențe includ proctologie",
+      "location": {
+        "city": "București",
+        "address": "Calea Floreasca 165, sector 1, București (Clinica SANADOR Floreasca)"
+      },
+      "services": [
+        "Consultații chirurgie generală / proctologie"
+      ],
+      "addressSourceUrl": "https://www.sanador.ro/clinica-sanador-floreasca",
+      "independentlyCheckedAt": "2026-12-28"
+    },
+    {
+      "name": "Conf. Dr. Zaharie Florin",
+      "slug": "conf-dr-zaharie-florin-cluj-napoca",
+      "kind": "DOCTOR",
+      "description": "Medic primar chirurgie generală, expert chirurgie colorectală",
+      "status": "VERIFICAT",
+      "sourceUrl": "https://drzaharieflorin.ro/boli-tratate/",
+      "collectedAt": "2026-12-23",
+      "specialtyEvidence": "Site oficial nominal: expert în chirurgie colorectală",
+      "location": {
+        "city": "Cluj-Napoca",
+        "address": "Str. Porțelanului 2, Cluj-Napoca (Clinica Digenio)"
+      },
+      "services": [
+        "Tumori intestin gros și rect",
+        "patologie perianală: hemoroizi, fisuri, fistule anale"
+      ],
+      "addressSourceUrl": "https://drzaharieflorin.ro/boli-tratate/",
+      "independentlyCheckedAt": "2026-12-28"
+    },
+    {
+      "name": "Dr. Mirea Cecil-Sorin",
+      "slug": "dr-mirea-cecil-sorin-craiova",
+      "kind": "DOCTOR",
+      "description": "Chirurgie generală – proctologie",
+      "status": "VERIFICAT",
+      "sourceUrl": "https://www.alb-med.ro/specialitati/chirurgie-generala/",
+      "collectedAt": "2026-12-23",
+      "specialtyEvidence": "Pagina oficială ALB-MED: cabinet chirurgie generală–proctologie, tarife nominale Dr. Mirea, actualizate 01.05.2025",
+      "location": {
+        "city": "Craiova",
+        "address": "Strada Dezrobirii nr. 105, Craiova"
+      },
+      "services": [
+        "Consultații",
+        "tratament hemoroizi ligatură elastică",
+        "fisură anală",
+        "trombectomie",
+        "excizie fistulă perianală"
+      ],
+      "addressSourceUrl": "https://www.alb-med.ro/specialitati/chirurgie-generala/",
+      "independentlyCheckedAt": "2026-12-28"
+    },
+    {
+      "name": "Dr. Toma Emanuel",
+      "slug": "dr-toma-emanuel-barlad",
+      "kind": "DOCTOR",
+      "description": "Proctologie (Prolife Medical Bârlad)",
+      "status": "VERIFICAT",
+      "sourceUrl": "https://prolifemedical.ro/specialitati/",
+      "collectedAt": "2026-12-26",
+      "specialtyEvidence": "Pagina oficială Prolife Medical, secțiunea Proctologie: medic numit nominal pentru consultații și tratamente proctologice",
+      "location": {
+        "city": "Barlad",
+        "address": "Epureanu nr. 42, Bârlad (Prolife Medical)"
+      },
+      "services": [
+        "Consultație și control proctologic",
+        "tratament hemoroidal",
+        "trombectomie externă",
+        "polipectomie",
+        "evaluare fistulă anală"
+      ],
+      "addressSourceUrl": "https://prolifemedical.ro/specialitati/",
+      "independentlyCheckedAt": "2026-12-28"
+    },
+    {
+      "name": "Dr. Maria Mihaela Berar",
+      "slug": "dr-maria-mihaela-berar-alba-iulia",
+      "kind": "DOCTOR",
+      "description": "Chirurgie generală, cu proceduri proctologice listate nominal (Spital Dr. Holhoș Alba Iulia)",
+      "status": "VERIFICAT",
+      "sourceUrl": "https://spitaldrholhos.ro/preturi/",
+      "collectedAt": "2026-12-27",
+      "specialtyEvidence": "Pagina oficială de prețuri Spital Dr. Holhoș, secțiune nominală Dr. Berar Maria Mihaela – Chirurgie Generală: ligaturi elastice hemoroizi, tratament abces perianal, condiloame anale, fistulă perianală, fisură anală, tromboză hemoroidală, cu tarife",
+      "location": {
+        "city": "Alba Iulia",
+        "address": "Calea Moților nr. 61, Alba Iulia (Spital Dr. Holhoș)"
+      },
+      "services": [
+        "Ligaturi elastice hemoroizi",
+        "ligaturi hemoroidale 1 pachet",
+        "tratament abces perianal",
+        "condiloame anale",
+        "fistulă perianală",
+        "fisură anală",
+        "tromboză hemoroidală",
+        "excizie boală pilonidală"
+      ],
+      "addressSourceUrl": "https://spitaldrholhos.ro/preturi/",
+      "independentlyCheckedAt": "2026-12-28"
+    },
+    {
+      "name": "Dr. Flavius Chiș",
+      "slug": "dr-flavius-chis-alba-iulia",
+      "kind": "DOCTOR",
+      "description": "Chirurgie generală, cu proceduri proctologice listate nominal (Spital Dr. Holhoș Alba Iulia)",
+      "status": "VERIFICAT",
+      "sourceUrl": "https://spitaldrholhos.ro/preturi/",
+      "collectedAt": "2026-12-27",
+      "specialtyEvidence": "Pagina oficială de prețuri Spital Dr. Holhoș, secțiune nominală Dr. Chiș Flavius – Chirurgie Generală: ligaturi elastice hemoroizi, tratament abces perianal, condiloame anale, fistulă perianală, fisură anală, tromboză hemoroidală, cu tarife",
+      "location": {
+        "city": "Alba Iulia",
+        "address": "Calea Moților nr. 61, Alba Iulia (Spital Dr. Holhoș)"
+      },
+      "services": [
+        "Ligaturi elastice hemoroizi",
+        "ligaturi hemoroidale 1 pachet",
+        "tratament abces perianal",
+        "condiloame anale",
+        "fistulă perianală",
+        "fisură anală",
+        "tromboză hemoroidală",
+        "excizie boală pilonidală"
+      ],
+      "addressSourceUrl": "https://spitaldrholhos.ro/preturi/",
+      "independentlyCheckedAt": "2026-12-28"
+    },
+    {
+      "name": "Dr. Gabriel Verdeș",
+      "slug": "dr-gabriel-verdes-timisoara",
+      "kind": "DOCTOR",
+      "description": "Medic primar chirurgie generală specializat în chirurgie colorectală, laparoscopică și robotică (SCJU Pius Brînzeu Timișoara / MedLife Medici's); membru Societatea Română de Coloproctologie",
+      "status": "VERIFICAT",
+      "sourceUrl": "https://www.umft.ro/wp-content/uploads/2026/02/CV_Gabriel_Verdes_FR-2026.pdf",
+      "collectedAt": "2026-12-28",
+      "specialtyEvidence": "CV oficial UMFT (2026): chirurg consultant specializat în chirurgie colorectală, laparoscopică și robotică, membru al Societății Române de Coloproctologie, intervenții proctologice menționate nominal în profilul MedVarix",
+      "location": {
+        "city": "Timișoara",
+        "address": "Bd. Liviu Rebreanu nr. 156, Timișoara (Spitalul Clinic Județean de Urgență Pius Brînzeu)"
+      },
+      "services": [
+        "Chirurgie colorectală, laparoscopică și robotică",
+        "intervenții proctologice"
+      ],
+      "addressSourceUrl": "https://www.hosptm.ro/contact/",
+      "independentlyCheckedAt": "2026-12-28"
+    }
+  ]
+}
