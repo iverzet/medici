@@ -1,23 +1,30 @@
-# Import lot medici — workflow generalizat, reutilizabil pentru orice lot aprobat.
-# Sursa: prisma/import-batch.workflow.yml; copia activă: .github/workflows/import-batch.yml (identice).
-# Necesită secretul DATABASE_URL în GitHub Actions (fără a-l afișa vreodată).
-name: Import lot medici (generalizat)
+name: Import lot medici
+
+# Workflow generalizat de import lot (CSV aprobat de Mihai).
+# Sursa canonică: prisma/import-batch.workflow.yml — copiat identic în
+# .github/workflows/import-batch.yml. Nu edita o singură copie.
+#
+# Secrete necesare (GitHub Actions → Settings → Secrets and variables → Actions):
+#   DATABASE_URL — conexiunea la baza de producție (aceeași ca pe Vercel).
+# Nu se afișează niciodată valoarea secretului în loguri.
+#
+# Rulare: Actions → „Import lot medici” → Run workflow → completează
+# batch_file, batch_id și confirm=PUBLICA-LOT.
 
 on:
   workflow_dispatch:
     inputs:
       batch_file:
-        description: "Calea CSV-ului din repo (ex. prisma/batches/lot-2026-12-29-proba.csv)"
+        description: "Fișierul CSV al lotului (cale în repo)"
         required: true
-        type: string
+        default: "prisma/batches/lot-2026-12-29-proba.csv"
       batch_id:
-        description: "Identificatorul lotului (ex. lot-2026-12-29-proba)"
+        description: "Identificatorul lotului"
         required: true
-        type: string
+        default: "lot-2026-12-29-proba"
       confirm:
         description: "Scrie PUBLICA-LOT pentru a confirma publicarea"
         required: true
-        type: string
 
 permissions:
   contents: read
@@ -34,13 +41,15 @@ jobs:
     env:
       DATABASE_URL: ${{ secrets.DATABASE_URL }}
       ALLOW_BATCH_IMPORT: "true"
+      BATCH_FILE: ${{ inputs.batch_file }}
+      BATCH_ID: ${{ inputs.batch_id }}
     steps:
-      - name: Verifică confirmarea
+      - name: Verifică confirmarea explicită
         env:
           CONFIRM: ${{ inputs.confirm }}
         run: |
           if [ "$CONFIRM" != "PUBLICA-LOT" ]; then
-            echo "::error::Confirmarea lipsește: scrie exact PUBLICA-LOT. Nimic nu a fost importat."
+            echo "::error::Confirmare lipsă: scrie exact PUBLICA-LOT. Nimic nu a fost importat."
             exit 1
           fi
 
@@ -56,41 +65,31 @@ jobs:
       - name: Instalare dependențe
         run: npm ci
 
-      - name: Verifică prezența DATABASE_URL
+      - name: Verifică prezența DATABASE_URL (fără a-l afișa)
         run: |
           if [ -z "$DATABASE_URL" ]; then
-            echo "::error::Secretul DATABASE_URL lipsește. Adaugă-l în Settings → Secrets and variables → Actions."
+            echo "::error::Secretul DATABASE_URL lipsește din GitHub Actions."
             exit 1
           fi
-
-      - name: Backup înainte de import (export JSON, artefact privat)
-        run: |
-          set -euo pipefail
-          mkdir -p backup
-          npx tsx prisma/backup.ts --out backup/backup-inainte-import.json
-          echo "Backup creat: $(wc -c < backup/backup-inainte-import.json) octeți"
-
-      - name: Păstrează backup-ul ca artefact (14 zile)
-        uses: actions/upload-artifact@v4
-        with:
-          name: backup-inainte-import-${{ inputs.batch_id }}-${{ github.run_id }}
-          path: backup/backup-inainte-import.json
-          retention-days: 14
-          if-no-files-found: error
-
-      - name: Migrații Prisma (deploy)
-        run: npm run db:migrate
+          echo "DATABASE_URL este configurat (valoare ascunsă)."
 
       - name: Generează clientul Prisma
-        run: npm run db:generate
+        run: npx prisma generate
 
-      - name: Import lot (--apply)
-        env:
-          BATCH_FILE: ${{ inputs.batch_file }}
-          BATCH_ID: ${{ inputs.batch_id }}
+      - name: Migrații (prisma migrate deploy)
+        run: npx prisma migrate deploy
+
+      - name: Import lot (backup JSON automat în script, apoi tranzacție)
         run: npx tsx prisma/import-batch.ts --file "$BATCH_FILE" --batch "$BATCH_ID" --apply
 
+      - name: Păstrează backup-ul ca artefact (14 zile)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: backup-${{ inputs.batch_id }}-${{ github.run_id }}
+          path: prisma/backups/
+          retention-days: 14
+          if-no-files-found: ignore
+
       - name: Verificare live (fișele publicate răspund 200)
-        env:
-          BATCH_ID: ${{ inputs.batch_id }}
         run: npx tsx prisma/verify-published.ts --batch "$BATCH_ID"
