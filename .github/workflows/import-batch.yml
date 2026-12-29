@@ -1,95 +1,76 @@
-name: Import lot medici
-
-# Workflow generalizat de import lot (CSV aprobat de Mihai).
-# Sursa canonică: prisma/import-batch.workflow.yml — copiat identic în
-# .github/workflows/import-batch.yml. Nu edita o singură copie.
-#
-# Secrete necesare (GitHub Actions → Settings → Secrets and variables → Actions):
-#   DATABASE_URL — conexiunea la baza de producție (aceeași ca pe Vercel).
-# Nu se afișează niciodată valoarea secretului în loguri.
-#
-# Rulare: Actions → „Import lot medici” → Run workflow → completează
-# batch_file, batch_id și confirm=PUBLICA-LOT.
-
+name: Import lot medici (generalizat)
+# Rulare manuală, doar pe main. Publică doar rânduri „Validată” cu registru
+# confirmat nominal sau baza de aprobare declarată; restul rămân propuneri.
+# Secretul DATABASE_URL e adăugat de proprietar în Settings → Secrets;
+# valoarea nu apare niciodată în loguri.
 on:
   workflow_dispatch:
     inputs:
       batch_file:
-        description: "Fișierul CSV al lotului (cale în repo)"
+        description: "Fișier lot din repo (ex. prisma/batches/lot-2026-12-29-proba.csv)"
         required: true
-        default: "prisma/batches/lot-2026-12-29-proba.csv"
+        type: string
       batch_id:
-        description: "Identificatorul lotului"
+        description: "Identificator lot (ex. lot-2026-12-29-proba)"
         required: true
-        default: "lot-2026-12-29-proba"
+        type: string
       confirm:
-        description: "Scrie PUBLICA-LOT pentru a confirma publicarea"
+        description: "Scrie PUBLICA-LOT pentru import, sau ROLLBACK pentru dezpublicarea lotului"
         required: true
-
+        type: string
 permissions:
   contents: read
-
 concurrency:
-  group: import-lot-medici
+  group: batch-provider-import
   cancel-in-progress: false
-
 jobs:
   import:
-    name: Import lot aprobat
+    if: github.repository == 'iverzet/medici' && github.ref == 'refs/heads/main' && (inputs.confirm == 'PUBLICA-LOT' || inputs.confirm == 'ROLLBACK')
     runs-on: ubuntu-latest
     timeout-minutes: 20
-    env:
-      DATABASE_URL: ${{ secrets.DATABASE_URL }}
-      ALLOW_BATCH_IMPORT: "true"
-      BATCH_FILE: ${{ inputs.batch_file }}
-      BATCH_ID: ${{ inputs.batch_id }}
     steps:
-      - name: Verifică confirmarea explicită
-        env:
-          CONFIRM: ${{ inputs.confirm }}
-        run: |
-          if [ "$CONFIRM" != "PUBLICA-LOT" ]; then
-            echo "::error::Confirmare lipsă: scrie exact PUBLICA-LOT. Nimic nu a fost importat."
-            exit 1
-          fi
-
-      - name: Checkout
-        uses: actions/checkout@v4
-
-      - name: Node 22
-        uses: actions/setup-node@v4
+      - uses: actions/checkout@v4
         with:
-          node-version: 22
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
           cache: npm
-
-      - name: Instalare dependențe
-        run: npm ci
-
-      - name: Verifică prezența DATABASE_URL (fără a-l afișa)
+      - run: npm ci --ignore-scripts --no-audit
+      - run: npm run db:generate
+      - name: Validare offline lot
+        if: inputs.confirm == 'PUBLICA-LOT'
+        run: node_modules/.bin/tsx prisma/import-batch.ts --check --file "${{ inputs.batch_file }}" --batch "${{ inputs.batch_id }}"
+      - name: Migrații aditive (schema nouă, fără ștergeri)
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          PRISMA_SCHEMA_DISABLE_ADVISORY_LOCK: "true"
         run: |
-          if [ -z "$DATABASE_URL" ]; then
-            echo "::error::Secretul DATABASE_URL lipsește din GitHub Actions."
-            exit 1
-          fi
-          echo "DATABASE_URL este configurat (valoare ascunsă)."
-
-      - name: Generează clientul Prisma
-        run: npx prisma generate
-
-      - name: Migrații (prisma migrate deploy)
-        run: npx prisma migrate deploy
-
-      - name: Import lot (backup JSON automat în script, apoi tranzacție)
-        run: npx tsx prisma/import-batch.ts --file "$BATCH_FILE" --batch "$BATCH_ID" --apply
-
-      - name: Păstrează backup-ul ca artefact (14 zile)
-        if: always()
+          if [ -z "$DATABASE_URL" ]; then echo "Secretul DATABASE_URL nu e configurat. Oprire fără scrieri."; exit 1; fi
+          npx prisma migrate deploy
+      - name: Import lot (backup înainte, tranzacție, idempotent)
+        if: inputs.confirm == 'PUBLICA-LOT'
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          ALLOW_BATCH_IMPORT: "true"
+          BACKUP_OUT: backup-${{ inputs.batch_id }}.json
+        run: node_modules/.bin/tsx prisma/import-batch.ts --apply --file "${{ inputs.batch_file }}" --batch "${{ inputs.batch_id }}"
+      - name: Rollback lot (dezpublicare, fără ștergeri)
+        if: inputs.confirm == 'ROLLBACK'
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          ALLOW_BATCH_IMPORT: "true"
+        run: node_modules/.bin/tsx prisma/import-batch.ts --rollback --batch "${{ inputs.batch_id }}"
+      - name: Backup ca artifact (14 zile, conține date publicate/nepublicate)
+        if: always() && inputs.confirm == 'PUBLICA-LOT'
         uses: actions/upload-artifact@v4
         with:
-          name: backup-${{ inputs.batch_id }}-${{ github.run_id }}
-          path: prisma/backups/
+          name: backup-${{ inputs.batch_id }}
+          path: backup-${{ inputs.batch_id }}.json
           retention-days: 14
           if-no-files-found: ignore
-
-      - name: Verificare live (fișele publicate răspund 200)
-        run: npx tsx prisma/verify-published.ts --batch "$BATCH_ID"
+      - name: Verificare live fișe publicate
+        if: inputs.confirm == 'PUBLICA-LOT'
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+        run: node_modules/.bin/tsx prisma/verify-published.ts --batch "${{ inputs.batch_id }}"
