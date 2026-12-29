@@ -336,14 +336,18 @@ model Service {
 }
 
 model ProviderService {
-  providerId String
-  serviceId  String
-  duration  Int?
-  minPrice  Decimal? @db.Decimal(10, 2)
-  maxPrice  Decimal? @db.Decimal(10, 2)
-  currency  String   @default("RON")
-  provider   Provider @relation(fields: [providerId], references: [id], onDelete: Cascade)
-  service    Service  @relation(fields: [serviceId], references: [id], onDelete: Cascade)
+  providerId      String
+  serviceId       String
+  duration        Int?
+  minPrice        Decimal?  @db.Decimal(10, 2)
+  maxPrice        Decimal?  @db.Decimal(10, 2)
+  currency        String    @default("RON")
+  // Preț oficial cu sursă + data verificării (coloane adăugate în migrarea
+  // 20261229; câmpurile lipseau din schemă deși codul le folosește).
+  priceSourceUrl  String?
+  priceVerifiedAt DateTime?
+  provider        Provider  @relation(fields: [providerId], references: [id], onDelete: Cascade)
+  service         Service   @relation(fields: [serviceId], references: [id], onDelete: Cascade)
 
   @@id([providerId, serviceId])
 }

@@ -24,12 +24,12 @@ export function providerSchema(doctor: CatalogDoctor) {
     "@id": new URL(`/medici/${doctor.slug}#provider`, site.url).href,
     name: doctor.name, description: doctor.description,
     url: new URL(`/medici/${doctor.slug}`, site.url).href,
-    medicalSpecialty: site.specialty,
+    medicalSpecialty: doctor.officialSpecialty || site.specialty,
     areaServed: { "@type": "City", name: doctor.city },
     ...(doctor.sourceUrl ? { sameAs: [doctor.sourceUrl] } : {}),
     ...telephone,
     ...image,
-    address: { "@type": "PostalAddress", streetAddress: doctor.address, addressLocality: doctor.city, addressCountry: "RO" },
+    address: { "@type": "PostalAddress", streetAddress: doctor.address, addressLocality: doctor.city, ...(doctor.county ? { addressRegion: doctor.county } : {}), addressCountry: "RO" },
   };
 }
 export function jsonLd(value: unknown) {
