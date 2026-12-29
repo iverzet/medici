@@ -88,6 +88,7 @@ jobs:
         env:
           BATCH_FILE: ${{ inputs.batch_file }}
           BATCH_ID: ${{ inputs.batch_id }}
+          ALLOW_BATCH_IMPORT: "true"
         run: npx tsx prisma/import-batch.ts --file "$BATCH_FILE" --batch "$BATCH_ID" --apply
 
       - name: Verificare live (fișele publicate răspund 200)
