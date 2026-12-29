@@ -1,7 +1,7 @@
-# Import lot medici aprobat — rulare manuală, numai cu confirmare explicită.
+# Import lot medici — workflow generalizat, reutilizabil pentru orice lot aprobat.
 # Sursa: prisma/import-batch.workflow.yml; copia activă: .github/workflows/import-batch.yml (identice).
-# Necesită secretul DATABASE_URL (conexiunea directă, non-pooled, la baza de producție).
-name: Import lot medici
+# Necesită secretul DATABASE_URL în GitHub Actions (fără a-l afișa vreodată).
+name: Import lot medici (generalizat)
 
 on:
   workflow_dispatch:
@@ -33,6 +33,7 @@ jobs:
     timeout-minutes: 20
     env:
       DATABASE_URL: ${{ secrets.DATABASE_URL }}
+      ALLOW_BATCH_IMPORT: "true"
     steps:
       - name: Verifică confirmarea
         env:
@@ -62,19 +63,18 @@ jobs:
             exit 1
           fi
 
-      - name: Backup înainte de import (pg_dump, artefact privat)
+      - name: Backup înainte de import (export JSON, artefact privat)
         run: |
           set -euo pipefail
-          sudo apt-get update -qq
-          sudo apt-get install -y -qq postgresql-client
-          pg_dump "$DATABASE_URL" --no-owner --no-privileges -f backup-inainte-import.sql
-          echo "Backup creat: $(wc -c < backup-inainte-import.sql) octeți"
+          mkdir -p backup
+          npx tsx prisma/backup.ts --out backup/backup-inainte-import.json
+          echo "Backup creat: $(wc -c < backup/backup-inainte-import.json) octeți"
 
       - name: Păstrează backup-ul ca artefact (14 zile)
         uses: actions/upload-artifact@v4
         with:
           name: backup-inainte-import-${{ inputs.batch_id }}-${{ github.run_id }}
-          path: backup-inainte-import.sql
+          path: backup/backup-inainte-import.json
           retention-days: 14
           if-no-files-found: error
 
@@ -84,11 +84,10 @@ jobs:
       - name: Generează clientul Prisma
         run: npm run db:generate
 
-      - name: Import lot (dry-run implicit în script; aici --apply)
+      - name: Import lot (--apply)
         env:
           BATCH_FILE: ${{ inputs.batch_file }}
           BATCH_ID: ${{ inputs.batch_id }}
-          ALLOW_BATCH_IMPORT: "true"
         run: npx tsx prisma/import-batch.ts --file "$BATCH_FILE" --batch "$BATCH_ID" --apply
 
       - name: Verificare live (fișele publicate răspund 200)
