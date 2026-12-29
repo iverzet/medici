@@ -74,3 +74,4 @@ jobs:
         env:
           DATABASE_URL: ${{ secrets.DATABASE_URL }}
         run: node_modules/.bin/tsx prisma/verify-published.ts --batch "${{ inputs.batch_id }}"
+ --file "${{ inputs.batch_file }}"
