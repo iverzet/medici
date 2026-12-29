@@ -81,6 +81,9 @@ jobs:
       - name: Migrații Prisma (deploy)
         run: npx prisma migrate deploy
 
+      - name: Generează clientul Prisma
+        run: npx prisma generate
+
       - name: Import lot (dry-run implicit în script; aici --apply)
         env:
           BATCH_FILE: ${{ inputs.batch_file }}
