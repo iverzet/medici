@@ -5,7 +5,7 @@ import {
 } from "../prisma/batch-import-lib";
 
 const HEADER =
-  "site,identificator,medic,specialitate_oficiala,clinica,localitate,judet,adresa,servicii,telefon,link_programare,pret,data_verificarii,surse,stare,motiv,foto_url,foto_credit,foto_drepturi,registru_confirmat,registru_referinta,titlu";
+  "site,identificator,medic,specialitate_oficiala,clinica,localitate,judet,adresa,servicii,telefon,link_programare,pret,data_verificarii,surse,stare,motiv,foto_url,foto_credit,foto_drepturi,registru_confirmat,registru_referinta,titlu,baza_validare";
 
 function row(overrides: Record<string, string> = {}) {
   const base: Record<string, string> = {
@@ -31,6 +31,7 @@ function row(overrides: Record<string, string> = {}) {
     registru_confirmat: "",
     registru_referinta: "",
     titlu: "",
+    baza_validare: "",
     ...overrides,
   };
   const csv = HEADER + "\n" + HEADER.split(",").map((h) => {
@@ -102,4 +103,15 @@ test("conflicte: slug cu alt nume, nume sub alt slug, REJECTED; reluarea identic
 test("slug duplicat în lot e eroare", () => {
   const issues = validateRows([row(), row({ medic: "Dr. Alt Exemplu" })]);
   assert.ok(issues.some((i) => i.level === "error" && /duplicat/.test(i.message)));
+});
+
+test("Validată cu baza de aprobare pe declarația clinicii = publicabil, registru rămâne neconfirmat", () => {
+  const r = row({ stare: "Validată", baza_validare: "clinica_aprobata_mihai_2026-12-29" });
+  assert.equal(r.registryConfirmed, false);
+  assert.equal(isPublishable(r, validateRows([r])), true);
+});
+
+test("Necesită aprobare nu se publică nici cu baza de aprobare", () => {
+  const r = row({ stare: "Necesită aprobare", baza_validare: "clinica_aprobata_mihai_2026-12-29" });
+  assert.equal(isPublishable(r, validateRows([r])), false);
 });

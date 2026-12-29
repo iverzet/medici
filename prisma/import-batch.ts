@@ -4,7 +4,8 @@
 //   tsx prisma/import-batch.ts --dry-run --file ... --batch <id>          (doar citire DB)
 //   tsx prisma/import-batch.ts --apply   --file ... --batch <id>          (doar GitHub Actions, main)
 //   tsx prisma/import-batch.ts --rollback --batch <id>                    (dezpublică lotul, fără ștergeri)
-// Publică DOAR rânduri „Validată” cu registru confirmat nominal. Restul devin
+// Publică DOAR rânduri „Validată” (registru confirmat sau baza de aprobare
+// declarată). Restul devin
 // Proposal (Necesită aprobare / De verificat) și nu apar pe site.
 // Idempotent: reluarea aceluiași lot nu creează duplicate (upsert pe slug +
 // practică unică medic+locație + Proposal unic lot+cheie+câmp).
@@ -112,7 +113,7 @@ async function applyBatch(client: PrismaClient, rows: BatchRow[], publishable: B
         create: {
           name: row.name, slug: row.slug, kind: "DOCTOR",
           title: row.title || null,
-          officialSpecialty: row.registryConfirmed ? row.officialSpecialtyRaw : null,
+          officialSpecialty: publish ? row.officialSpecialtyRaw : null,
           description,
           photoUrl: photoOk ? row.photoUrl : null,
           photoCredit: photoOk ? row.photoCredit : null,

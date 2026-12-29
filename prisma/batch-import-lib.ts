@@ -1,8 +1,9 @@
 // Logică pură pentru importul pe loturi (fără acces DB) — testabilă offline.
 // Format de intrare: CSV-ul de propuneri (site,identificator,medic,...).
-// Reguli: doar proctologie/chirurgie colorectală explicită în servicii,
-// specialitatea oficială confirmată nominal în Registrul Medicilor pentru
-// publicare, foto doar cu drepturi clare + credit, preț doar oficial cu dată.
+// Reguli: doar proctologie/chirurgie colorectală explicită în servicii;
+// publicarea cere Validată + (registru confirmat nominal SAU baza explicită
+// de aprobare pe declarația clinicii, aprobată de proprietar); foto doar cu
+// drepturi clare + credit, preț doar oficial cu dată.
 
 export type ProposalState =
   | "TO_VERIFY"
@@ -51,6 +52,7 @@ export type BatchRow = {
   photoRights: string;
   registryConfirmed: boolean;
   registryReference: string;
+  approvalBasis: string;
   title: string;
 };
 
@@ -138,6 +140,10 @@ export function toBatchRow(record: Record<string, string>): BatchRow {
       !/de confirmat/i.test(specialtyRaw),
     title: record["titlu"] ?? "",
     registryReference: record["registru_referinta"] ?? "",
+    // Baza de validare alternativă, explicită în CSV: aprobarea proprietarului
+    // pe specialitatea/serviciile declarate de clinică (ex.
+    // clinica_aprobata_mihai_2026-12-29). Nu înseamnă registru confirmat.
+    approvalBasis: (record["baza_validare"] ?? "").trim(),
   };
 }
 
@@ -173,8 +179,8 @@ export function validateRows(rows: BatchRow[]): ValidationIssue[] {
       if (!rightsOk || !row.photoCredit)
         approval("foto fără drepturi clare/credit complet — nu se publică fotografia");
     }
-    if (row.state === "VALIDATED" && !row.registryConfirmed)
-      approval("marcată Validată fără confirmare nominală în Registrul Medicilor — rămâne Necesită aprobare");
+    if (row.state === "VALIDATED" && !row.registryConfirmed && !hasApprovalBasis(row))
+      approval("marcată Validată fără confirmare în Registrul Medicilor și fără baza de aprobare declarată — rămâne Necesită aprobare");
   }
   return issues;
 }
@@ -190,11 +196,16 @@ export function normalizeName(name: string): string {
     .join(" ");
 }
 
-/** Publicabil = Validată + registru confirmat + fără erori. Restul rămâne propunere. */
+/** Baza de aprobare pe declarația clinicii, aprobată explicit de proprietar. */
+export function hasApprovalBasis(row: BatchRow): boolean {
+  return /^clinica_aprobata_[a-z0-9_-]+$/i.test(row.approvalBasis);
+}
+
+/** Publicabil = Validată + (registru confirmat sau baza de aprobare) + fără erori. */
 export function isPublishable(row: BatchRow, issues: ValidationIssue[]): boolean {
   return (
     row.state === "VALIDATED" &&
-    row.registryConfirmed &&
+    (row.registryConfirmed || hasApprovalBasis(row)) &&
     !issues.some((i) => i.slug === row.slug && i.level === "error")
   );
 }
