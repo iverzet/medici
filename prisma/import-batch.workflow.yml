@@ -1,6 +1,6 @@
 name: Import lot medici (generalizat)
-# Rulare manuală, doar pe main. Publică doar rânduri „Validată” cu
-# Registrul Medicilor confirmat nominal; restul rămân propuneri nepublicate.
+# Rulare manuală, doar pe main. Publică doar rânduri „Validată” cu registru
+# confirmat nominal sau baza de aprobare declarată; restul rămân propuneri.
 # Secretul DATABASE_URL e adăugat de proprietar în Settings → Secrets;
 # valoarea nu apare niciodată în loguri.
 on:
