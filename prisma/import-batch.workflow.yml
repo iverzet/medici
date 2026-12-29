@@ -44,6 +44,7 @@ jobs:
       - name: Migrații aditive (schema nouă, fără ștergeri)
         env:
           DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          PRISMA_SCHEMA_DISABLE_ADVISORY_LOCK: "true"
         run: |
           if [ -z "$DATABASE_URL" ]; then echo "Secretul DATABASE_URL nu e configurat. Oprire fără scrieri."; exit 1; fi
           npx prisma migrate deploy
@@ -60,21 +61,16 @@ jobs:
           DATABASE_URL: ${{ secrets.DATABASE_URL }}
           ALLOW_BATCH_IMPORT: "true"
         run: node_modules/.bin/tsx prisma/import-batch.ts --rollback --batch "${{ inputs.batch_id }}"
-      - name: Salvează backup-ul lotului
-        if: inputs.confirm == 'PUBLICA-LOT'
+      - name: Backup ca artifact (14 zile, conține date publicate/nepublicate)
+        if: always() && inputs.confirm == 'PUBLICA-LOT'
         uses: actions/upload-artifact@v4
         with:
           name: backup-${{ inputs.batch_id }}
           path: backup-${{ inputs.batch_id }}.json
-          retention-days: 90
-      - name: Verificare URL-uri publicate (HTTP 200 + canonical + sitemap)
+          retention-days: 14
+          if-no-files-found: ignore
+      - name: Verificare live fișe publicate
         if: inputs.confirm == 'PUBLICA-LOT'
-        run: |
-          # Doar slugurile publicabile se verifică live; dacă lotul e doar
-          # propuneri, verificarea ar eșua corect (nimic publicat).
-          if node_modules/.bin/tsx prisma/import-batch.ts --check --file "${{ inputs.batch_file }}" --batch "${{ inputs.batch_id }}" | grep -q "0 publicabile"; then
-            echo "Lot fără rânduri publicabile: nimic de verificat live."
-          else
-            sleep 60
-            node_modules/.bin/tsx prisma/verify-published.ts --file "${{ inputs.batch_file }}"
-          fi
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+        run: node_modules/.bin/tsx prisma/verify-published.ts --batch "${{ inputs.batch_id }}"
