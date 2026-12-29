@@ -1,0 +1,93 @@
+# Import lot medici aprobat — rulare manuală, numai cu confirmare explicită.
+# Copiat identic din prisma/import-batch.workflow.yml în .github/workflows/import-batch.yml.
+# Necesită secretul DATABASE_URL (conexiunea directă, non-pooled, la baza de producție).
+name: Import lot medici
+
+on:
+  workflow_dispatch:
+    inputs:
+      batch_file:
+        description: "Calea CSV-ului din repo (ex. prisma/batches/lot-2026-12-29-proba.csv)"
+        required: true
+        type: string
+      batch_id:
+        description: "Identificatorul lotului (ex. lot-2026-12-29-proba)"
+        required: true
+        type: string
+      confirm:
+        description: "Scrie PUBLICA-LOT pentru a confirma publicarea"
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: import-lot-medici
+  cancel-in-progress: false
+
+jobs:
+  import:
+    name: Import lot aprobat
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      DATABASE_URL: ${{ secrets.DATABASE_URL }}
+    steps:
+      - name: Verifică confirmarea
+        env:
+          CONFIRM: ${{ inputs.confirm }}
+        run: |
+          if [ "$CONFIRM" != "PUBLICA-LOT" ]; then
+            echo "::error::Confirmarea lipsește: scrie exact PUBLICA-LOT. Nimic nu a fost importat."
+            exit 1
+          fi
+
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Node 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Instalare dependențe
+        run: npm ci
+
+      - name: Verifică prezența DATABASE_URL
+        run: |
+          if [ -z "$DATABASE_URL" ]; then
+            echo "::error::Secretul DATABASE_URL lipsește. Adaugă-l în Settings → Secrets and variables → Actions."
+            exit 1
+          fi
+
+      - name: Backup înainte de import (pg_dump, artefact privat)
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq postgresql-client
+          pg_dump "$DATABASE_URL" --no-owner --no-privileges -f backup-inainte-import.sql
+          echo "Backup creat: $(wc -c < backup-inainte-import.sql) octeți"
+
+      - name: Păstrează backup-ul ca artefact (14 zile)
+        uses: actions/upload-artifact@v4
+        with:
+          name: backup-inainte-import-${{ inputs.batch_id }}-${{ github.run_id }}
+          path: backup-inainte-import.sql
+          retention-days: 14
+          if-no-files-found: error
+
+      - name: Migrații Prisma (deploy)
+        run: npx prisma migrate deploy
+
+      - name: Import lot (dry-run implicit în script; aici --apply)
+        env:
+          BATCH_FILE: ${{ inputs.batch_file }}
+          BATCH_ID: ${{ inputs.batch_id }}
+        run: npx tsx prisma/import-batch.ts --file "$BATCH_FILE" --batch "$BATCH_ID" --apply
+
+      - name: Verificare live (fișele publicate răspund 200)
+        env:
+          BATCH_ID: ${{ inputs.batch_id }}
+        run: npx tsx prisma/verify-live.ts --batch "$BATCH_ID"
