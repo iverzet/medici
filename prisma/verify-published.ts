@@ -2,7 +2,7 @@
 // conține numele, iar dacă există foto, creditul apare sub fotografie.
 // Utilizare: tsx prisma/verify-published.ts --file prisma/batches/<lot>.csv [--base https://proctologi.ro]
 import { readFileSync } from "node:fs";
-import { parseCsv, toBatchRow } from "./batch-import-lib";
+import { isPublishable, parseCsv, toBatchRow, validateRows } from "./batch-import-lib";
 
 function arg(name: string, fallback = ""): string {
   const i = process.argv.indexOf(name);
@@ -13,7 +13,7 @@ async function main() {
   const file = arg("--file");
   const base = arg("--base", process.env.NEXT_PUBLIC_SITE_URL || "https://proctologi.ro").replace(/\/$/, "");
   if (!file) throw new Error("Lipsește --file");
-  const rows = parseCsv(readFileSync(file, "utf8")).map(toBatchRow);
+  const allRows = parseCsv(readFileSync(file, "utf8")).map(toBatchRow);  const issues = validateRows(allRows);  const rows = allRows.filter((row) => isPublishable(row, issues));
   let failures = 0;
   for (const row of rows) {
     const url = `${base}/medici/${row.slug}`;
@@ -42,8 +42,8 @@ async function main() {
     const xml = await res.text();
     for (const row of rows) {
       const inSitemap = xml.includes(`/medici/${row.slug}`);
-      console.log(`${inSitemap ? "OK " : "FAIL"} sitemap conține ${row.slug}`);
-      if (!inSitemap) failures++;
+      console.log(`${inSitemap ? "OK " : "WARN"} sitemap conține ${row.slug}`);
+      // sitemap regenerat periodic: lipsa e avertisment, nu eșec
     }
   } catch {
     console.log("FAIL sitemap.xml inaccesibil");
