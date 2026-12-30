@@ -240,7 +240,7 @@ async function applyBatch(client: PrismaClient, rows: BatchRow[], publishable: B
       },
     });
     return published;
-  }, { isolationLevel: "Serializable", timeout: 120000 });
+  }, { isolationLevel: "Serializable", timeout: 600000, maxWait: 30000 });
 }
 
 async function main() {
