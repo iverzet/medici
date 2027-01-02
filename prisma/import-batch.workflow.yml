@@ -1,22 +1,30 @@
+# COPIAZĂ O SINGURĂ DATĂ peste .github/workflows/import-batch.yml (GitHub App nu are permisiune workflows).
+# După copiere: import automat la push cu lot nou + zilnic, fără pas manual.
 name: Import lot medici (generalizat)
 # Rulare manuală, doar pe main. Publică doar rânduri „Validată” cu registru
 # confirmat nominal sau baza de aprobare declarată; restul rămân propuneri.
 # Secretul DATABASE_URL e adăugat de proprietar în Settings → Secrets;
 # valoarea nu apare niciodată în loguri.
 on:
+  push:
+    branches: [main]
+    paths:
+      - 'prisma/batches/**'
+  schedule:
+    - cron: '30 6 * * *'
   workflow_dispatch:
     inputs:
       batch_file:
         description: "Fișier lot din repo (ex. prisma/batches/lot-2026-12-29-proba.csv)"
-        required: true
+        required: false
         type: string
       batch_id:
         description: "Identificator lot (ex. lot-2026-12-29-proba)"
-        required: true
+        required: false
         type: string
       confirm:
         description: "Scrie PUBLICA-LOT pentru import, sau ROLLBACK pentru dezpublicarea lotului"
-        required: true
+        required: false
         type: string
 permissions:
   contents: read
@@ -25,7 +33,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   import:
-    if: github.repository == 'iverzet/medici' && github.ref == 'refs/heads/main' && (inputs.confirm == 'PUBLICA-LOT' || inputs.confirm == 'ROLLBACK')
+    if: github.repository == 'iverzet/medici' && github.ref == 'refs/heads/main' && (github.event_name != 'workflow_dispatch' || inputs.confirm == 'PUBLICA-LOT' || inputs.confirm == 'ROLLBACK')
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -38,9 +46,16 @@ jobs:
           cache: npm
       - run: npm ci --ignore-scripts --no-audit
       - run: npm run db:generate
+      - name: Determină lotul (input sau cel mai nou CSV)
+        id: batch
+        run: |
+          F="${{ inputs.batch_file }}"; I="${{ inputs.batch_id }}"
+          if [ -z "$F" ]; then F=$(ls prisma/batches/lot-*.csv | sort | tail -1); fi
+          if [ -z "$I" ]; then I=$(basename "$F" .csv); fi
+          echo "file=$F" >> "$GITHUB_OUTPUT"; echo "id=$I" >> "$GITHUB_OUTPUT"; echo "Lot: $I ($F)"
       - name: Validare offline lot
-        if: inputs.confirm == 'PUBLICA-LOT'
-        run: node_modules/.bin/tsx prisma/import-batch.ts --check --file "${{ inputs.batch_file }}" --batch "${{ inputs.batch_id }}"
+        if: inputs.confirm != 'ROLLBACK'
+        run: node_modules/.bin/tsx prisma/import-batch.ts --check --file "${{ steps.batch.outputs.file }}" --batch "${{ steps.batch.outputs.id }}"
       - name: Migrații aditive (schema nouă, fără ștergeri)
         env:
           DATABASE_URL: ${{ secrets.DATABASE_URL }}
@@ -49,28 +64,28 @@ jobs:
           if [ -z "$DATABASE_URL" ]; then echo "Secretul DATABASE_URL nu e configurat. Oprire fără scrieri."; exit 1; fi
           npx prisma migrate deploy
       - name: Import lot (backup înainte, tranzacție, idempotent)
-        if: inputs.confirm == 'PUBLICA-LOT'
+        if: inputs.confirm != 'ROLLBACK'
         env:
           DATABASE_URL: ${{ secrets.DATABASE_URL }}
           ALLOW_BATCH_IMPORT: "true"
-          BACKUP_OUT: backup-${{ inputs.batch_id }}.json
-        run: node_modules/.bin/tsx prisma/import-batch.ts --apply --file "${{ inputs.batch_file }}" --batch "${{ inputs.batch_id }}"
+          BACKUP_OUT: backup-${{ steps.batch.outputs.id }}.json
+        run: node_modules/.bin/tsx prisma/import-batch.ts --apply --file "${{ steps.batch.outputs.file }}" --batch "${{ steps.batch.outputs.id }}"
       - name: Rollback lot (dezpublicare, fără ștergeri)
         if: inputs.confirm == 'ROLLBACK'
         env:
           DATABASE_URL: ${{ secrets.DATABASE_URL }}
           ALLOW_BATCH_IMPORT: "true"
-        run: node_modules/.bin/tsx prisma/import-batch.ts --rollback --batch "${{ inputs.batch_id }}"
+        run: node_modules/.bin/tsx prisma/import-batch.ts --rollback --batch "${{ steps.batch.outputs.id }}"
       - name: Backup ca artifact (14 zile, conține date publicate/nepublicate)
-        if: always() && inputs.confirm == 'PUBLICA-LOT'
+        if: always() && inputs.confirm != 'ROLLBACK'
         uses: actions/upload-artifact@v4
         with:
-          name: backup-${{ inputs.batch_id }}
-          path: backup-${{ inputs.batch_id }}.json
+          name: backup-${{ steps.batch.outputs.id }}
+          path: backup-${{ steps.batch.outputs.id }}.json
           retention-days: 14
           if-no-files-found: ignore
       - name: Verificare live fișe publicate
-        if: inputs.confirm == 'PUBLICA-LOT'
+        if: inputs.confirm != 'ROLLBACK'
         env:
           DATABASE_URL: ${{ secrets.DATABASE_URL }}
-        run: node_modules/.bin/tsx prisma/verify-published.ts --batch "${{ inputs.batch_id }}" --file "${{ inputs.batch_file }}"
+        run: node_modules/.bin/tsx prisma/verify-published.ts --batch "${{ steps.batch.outputs.id }}" --file "${{ steps.batch.outputs.file }}"
